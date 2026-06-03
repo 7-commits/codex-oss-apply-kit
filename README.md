@@ -78,6 +78,8 @@ go run ./cmd/codex-oss-apply-kit --manifest examples/ready-project.json --check
 go run ./cmd/codex-oss-apply-kit --manifest examples/new-project.json
 ```
 
+Release notes are maintained in `CHANGELOG.md`. The release process is documented in `docs/release-checklist.md`.
+
 ## Publishing your first public repository
 
 After replacing the manifest and README examples with your actual GitHub account:
