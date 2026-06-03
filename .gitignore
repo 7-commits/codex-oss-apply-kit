@@ -1,0 +1,6 @@
+bin/
+dist/
+coverage.out
+application.md
+*.exe
+*.test

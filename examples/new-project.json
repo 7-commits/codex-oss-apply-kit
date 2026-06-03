@@ -1,0 +1,30 @@
+{
+  "applicant": {
+    "first_name": "8dgts",
+    "last_name": "Maintainer",
+    "email": "maintainer@example.com",
+    "github_username": "7-commits",
+    "role": "primary_maintainer",
+    "openai_org_id": "org_replace_me"
+  },
+  "project": {
+    "name": "Codex OSS Apply Kit",
+    "repository_url": "https://github.com/7-commits/codex-oss-apply-kit",
+    "license": "MIT"
+  },
+  "metrics": {
+    "stars": 0,
+    "forks": 0,
+    "monthly_downloads": 0,
+    "latest_release": "2026-06-03",
+    "active_maintenance": [
+      "publish the first public release",
+      "triage issues in public",
+      "write release notes for each version"
+    ],
+    "ecosystem_importance": "Helps open-source maintainers prepare truthful Codex for OSS applications."
+  },
+  "interests": ["api_credits"],
+  "api_credit_plan": "Use credits for maintainer automation, issue triage, release notes, and regression repair.",
+  "extra_notes": "Fresh project. Build public usage evidence before submitting."
+}
