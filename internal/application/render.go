@@ -63,7 +63,7 @@ func renderMarkdown(manifest Manifest, fields []FormField) string {
 	var builder strings.Builder
 	builder.WriteString("# Codex for OSS application draft\n\n")
 	builder.WriteString("Submit only truthful public evidence. Do not apply as a maintainer or contributor unless the public repository proves that role.\n\n")
-	if !isSubmissionReady(manifest.Metrics) {
+	if !EvaluateReadiness(manifest).Ready {
 		builder.WriteString("## Readiness\n\n")
 		builder.WriteString("Not ready for submission yet. Publish the repository first, create real releases, and build public usage or contribution evidence before applying.\n\n")
 	}
@@ -82,10 +82,6 @@ func renderMarkdown(manifest Manifest, fields []FormField) string {
 		builder.WriteString("\n")
 	}
 	return builder.String()
-}
-
-func isSubmissionReady(metrics Metrics) bool {
-	return metrics.Stars > 0 || metrics.Forks > 0 || metrics.MonthlyDownloads > 0
 }
 
 func fitFormLimit(value string) string {

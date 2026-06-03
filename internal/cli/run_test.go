@@ -88,6 +88,50 @@ func Test_Run_returns_error_when_manifest_is_missing(t *testing.T) {
 	}
 }
 
+func Test_Run_check_returns_not_ready_when_manifest_has_no_public_metrics(t *testing.T) {
+	// Given
+	dir := t.TempDir()
+	manifestPath := filepath.Join(dir, "manifest.json")
+	if err := os.WriteFile(manifestPath, zeroMetricManifestBytes(), 0o600); err != nil {
+		t.Fatalf("write manifest: %v", err)
+	}
+	var stdout bytes.Buffer
+	var stderr bytes.Buffer
+
+	// When
+	exitCode := cli.Run([]string{"--manifest", manifestPath, "--check"}, &stdout, &stderr)
+
+	// Then
+	if exitCode != 3 {
+		t.Fatalf("exit code = %d, want 3", exitCode)
+	}
+	if !strings.Contains(stderr.String(), "not ready") {
+		t.Fatalf("stderr = %q", stderr.String())
+	}
+}
+
+func Test_Run_check_returns_ready_when_manifest_has_public_metrics(t *testing.T) {
+	// Given
+	dir := t.TempDir()
+	manifestPath := filepath.Join(dir, "manifest.json")
+	if err := os.WriteFile(manifestPath, validManifestBytes(), 0o600); err != nil {
+		t.Fatalf("write manifest: %v", err)
+	}
+	var stdout bytes.Buffer
+	var stderr bytes.Buffer
+
+	// When
+	exitCode := cli.Run([]string{"--manifest", manifestPath, "--check"}, &stdout, &stderr)
+
+	// Then
+	if exitCode != 0 {
+		t.Fatalf("exit code = %d, stderr = %s", exitCode, stderr.String())
+	}
+	if !strings.Contains(stdout.String(), "ready") {
+		t.Fatalf("stdout = %q", stdout.String())
+	}
+}
+
 func validManifestBytes() []byte {
 	return []byte(`{
 		"applicant": {
@@ -114,5 +158,34 @@ func validManifestBytes() []byte {
 		"interests": ["codex_security", "api_credits"],
 		"api_credit_plan": "Use credits for maintainer automation, issue triage, release notes, and regression repair.",
 		"extra_notes": "The project is new, but it is public, documented, and maintained as OSS."
+	}`)
+}
+
+func zeroMetricManifestBytes() []byte {
+	return []byte(`{
+		"applicant": {
+			"first_name": "Rin",
+			"last_name": "Maintainer",
+			"email": "rin@example.com",
+			"github_username": "rin",
+			"role": "primary_maintainer",
+			"openai_org_id": "org_1234567890"
+		},
+		"project": {
+			"name": "New OSS Project",
+			"repository_url": "https://github.com/rin/new-oss-project",
+			"license": "MIT"
+		},
+		"metrics": {
+			"stars": 0,
+			"forks": 0,
+			"monthly_downloads": 0,
+			"latest_release": "2026-06-03",
+			"active_maintenance": ["publish first release"],
+			"ecosystem_importance": "Early-stage tool for maintainers."
+		},
+		"interests": ["api_credits"],
+		"api_credit_plan": "Use credits for maintainer automation.",
+		"extra_notes": "Fresh project."
 	}`)
 }
