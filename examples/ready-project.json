@@ -1,0 +1,30 @@
+{
+  "applicant": {
+    "first_name": "8dgts",
+    "last_name": "Maintainer",
+    "email": "maintainer@example.com",
+    "github_username": "7-commits",
+    "role": "primary_maintainer",
+    "openai_org_id": "org_replace_me"
+  },
+  "project": {
+    "name": "Established OSS Project",
+    "repository_url": "https://github.com/7-commits/established-oss-project",
+    "license": "MIT"
+  },
+  "metrics": {
+    "stars": 24,
+    "forks": 3,
+    "monthly_downloads": 110,
+    "latest_release": "2026-06-03",
+    "active_maintenance": [
+      "triage public issues weekly",
+      "publish release notes",
+      "respond to security reports"
+    ],
+    "ecosystem_importance": "Helps maintainers produce truthful public evidence summaries."
+  },
+  "interests": ["codex_security", "api_credits"],
+  "api_credit_plan": "Use credits for issue triage, regression repair, release note drafting, and security review assistance.",
+  "extra_notes": "Example only. Replace with evidence from a real public repository before applying."
+}

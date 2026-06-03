@@ -14,3 +14,14 @@ jobs:
         with:
           go-version: "1.23"
       - run: go test -race -shuffle=on -count=1 ./...
+      - run: go build -o bin/codex-oss-apply-kit ./cmd/codex-oss-apply-kit
+      - run: bin/codex-oss-apply-kit --manifest examples/ready-project.json --check
+      - run: |
+          set +e
+          bin/codex-oss-apply-kit --manifest examples/new-project.json --check
+          code=$?
+          set -e
+          if [ "$code" -ne 3 ]; then
+            echo "fresh project manifest returned $code, expected 3"
+            exit 1
+          fi

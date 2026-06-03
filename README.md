@@ -15,10 +15,13 @@ It is designed for maintainers who want to avoid inflated claims. If the project
 
 ```powershell
 go test ./...
+go run ./cmd/codex-oss-apply-kit --manifest examples/ready-project.json --check
 go run ./cmd/codex-oss-apply-kit --manifest examples/new-project.json --out application.md
 ```
 
 Open `application.md` and replace every example value with public evidence from your real repository before applying.
+
+`--check` exits with code `3` when a manifest is valid but not ready to submit. `examples/new-project.json` demonstrates that failing path for a fresh repository.
 
 ## Manifest format
 
@@ -71,6 +74,7 @@ If you are starting from zero, publish the repository first, ship releases, writ
 
 ```powershell
 go test -race -shuffle=on -count=1 ./...
+go run ./cmd/codex-oss-apply-kit --manifest examples/ready-project.json --check
 go run ./cmd/codex-oss-apply-kit --manifest examples/new-project.json
 ```
 
